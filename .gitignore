@@ -1,0 +1,31 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Large release assets are attached to GitHub Releases, not tracked by Git.
+release_assets/
+
+# Clinical data and patient-level outputs
+*.zip
+*.xlsx
+*.xls
+*.jsonl
+data/
+.files/
+predictions.csv
+excluded_samples.csv
+top10_area_errors.csv
+sample_10_parse_validation.csv
+
+# Credentials and local connection state
+.env
+.env.*
+*.key
+*.pem
+*.p12
+session.json
+*credentials*
+*token*
+*secret*

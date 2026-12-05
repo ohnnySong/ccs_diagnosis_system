@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "best_selection_score": 0.6782881491778474,
+  "epochs_completed": 15,
+  "train_records": 1097,
+  "validation_records": 374,
+  "test_accessed": false,
+  "class_weights": [
+    1.2805395126342773,
+    0.9111910462379456,
+    0.8082693219184875
+  ],
+  "area_threshold_weights": [
+    [
+      10.0,
+      0.5064635276794434
+    ],
+    [
+      10.0,
+      0.5169651508331299
+    ]
+  ],
+  "selection_priority": "70_percent_continuous_area_30_percent_grade"
+}

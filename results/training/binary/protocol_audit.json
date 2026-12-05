@@ -1,0 +1,37 @@
+{
+  "schema_version": "ccs.binary-area.v4.protocol-audit.v1",
+  "audit_date": "2026-09-22",
+  "aggregation_level": "image_level_with_patient_group_disjoint_split",
+  "records": {
+    "train": 1097,
+    "validation": 374,
+    "total": 1471
+  },
+  "binary_distribution": {
+    "train": {
+      "moderate_or_severe": 502,
+      "light": 595
+    },
+    "validation": {
+      "moderate_or_severe": 153,
+      "light": 221
+    }
+  },
+  "grade_distribution": {
+    "train": {
+      "3": 161,
+      "0": 200,
+      "1": 395,
+      "2": 341
+    },
+    "validation": {
+      "3": 43,
+      "0": 93,
+      "1": 128,
+      "2": 110
+    }
+  },
+  "patient_group_overlap_count": 0,
+  "eye_group_overlap_count": 0,
+  "test_records_loaded": 0
+}

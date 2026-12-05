@@ -1,0 +1,317 @@
+{
+  "schema_version": "ccs.grade-0-1-23-area.v4.validation-report.v1",
+  "date": "2026-09-22",
+  "task_definition": {
+    "class_0": [
+      0
+    ],
+    "class_1": [
+      1
+    ],
+    "class_2_or_3": [
+      2,
+      3
+    ]
+  },
+  "area_grade_definition": {
+    "light": "area > 16 mm2",
+    "moderate": "12 < area <= 16 mm2",
+    "severe": "area <= 12 mm2"
+  },
+  "train_records": 1097,
+  "validation_records": 374,
+  "test_accessed": false,
+  "selection_priority": "70_percent_continuous_area_30_percent_grade",
+  "joint_selected_checkpoint": {
+    "epoch": 8,
+    "validation": {
+      "loss": 0.916289341576556,
+      "selection_score": 0.6782881491778474,
+      "selection_components": {
+        "area_mae_score_weight": 0.5,
+        "area_rmse_score_weight": 0.2,
+        "grade_macro_f1_weight": 0.2,
+        "grade_balanced_accuracy_weight": 0.1
+      },
+      "grade_0_1_23": {
+        "labels": [
+          "grade_0",
+          "grade_1",
+          "grade_2_or_3"
+        ],
+        "confusion_matrix": [
+          [
+            55,
+            33,
+            5
+          ],
+          [
+            22,
+            75,
+            31
+          ],
+          [
+            1,
+            20,
+            132
+          ]
+        ],
+        "exact_accuracy": 0.7005347593582888,
+        "balanced_accuracy": 0.6800268158338604,
+        "macro_f1": 0.6838807534477419,
+        "per_class": {
+          "grade_0": {
+            "precision": 0.7051282051282052,
+            "recall_sensitivity": 0.5913978494623656,
+            "specificity": 0.9181494661921709,
+            "f1": 0.6432748538011697,
+            "support": 93
+          },
+          "grade_1": {
+            "precision": 0.5859375,
+            "recall_sensitivity": 0.5859375,
+            "specificity": 0.7845528455284553,
+            "f1": 0.5859375,
+            "support": 128
+          },
+          "grade_2_or_3": {
+            "precision": 0.7857142857142857,
+            "recall_sensitivity": 0.8627450980392157,
+            "specificity": 0.8371040723981901,
+            "f1": 0.8224299065420562,
+            "support": 153
+          }
+        }
+      },
+      "continuous_area": {
+        "mae_mm2": 3.1989110306622512,
+        "rmse_mm2": 3.9927078937184666,
+        "signed_bias_mm2": -0.9249905456196178,
+        "bland_altman_lower_mm2": -8.547993261819578,
+        "bland_altman_upper_mm2": 6.698012170580341,
+        "within_1_mm2": 0.17379679144385027,
+        "within_2_mm2": 0.3850267379679144
+      },
+      "area_derived_light_moderate_severe": {
+        "definition": {
+          "light": "area > 16 mm2",
+          "moderate": "12 < area <= 16 mm2",
+          "severe": "area <= 12 mm2"
+        },
+        "reference_support": {
+          "light": 364,
+          "moderate": 5,
+          "severe": 5
+        },
+        "predicted_support": {
+          "light": 360,
+          "moderate": 11,
+          "severe": 3
+        },
+        "metrics": {
+          "labels": [
+            "light",
+            "moderate",
+            "severe"
+          ],
+          "confusion_matrix": [
+            [
+              359,
+              4,
+              1
+            ],
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              0,
+              4,
+              1
+            ]
+          ],
+          "exact_accuracy": 0.9705882352941176,
+          "balanced_accuracy": 0.5954212454212454,
+          "macro_f1": 0.5389042357274402,
+          "per_class": {
+            "light": {
+              "precision": 0.9972222222222222,
+              "recall_sensitivity": 0.9862637362637363,
+              "specificity": 0.9,
+              "f1": 0.9917127071823205,
+              "support": 364
+            },
+            "moderate": {
+              "precision": 0.2727272727272727,
+              "recall_sensitivity": 0.6,
+              "specificity": 0.978319783197832,
+              "f1": 0.37499999999999994,
+              "support": 5
+            },
+            "severe": {
+              "precision": 0.3333333333333333,
+              "recall_sensitivity": 0.2,
+              "specificity": 0.994579945799458,
+              "f1": 0.25,
+              "support": 5
+            }
+          }
+        }
+      }
+    }
+  },
+  "area_priority_delivered_checkpoint": {
+    "epoch": 15,
+    "validation": {
+      "loss": 1.0442788558120424,
+      "selection_score": 0.6738226646854162,
+      "selection_components": {
+        "area_mae_score_weight": 0.5,
+        "area_rmse_score_weight": 0.2,
+        "grade_macro_f1_weight": 0.2,
+        "grade_balanced_accuracy_weight": 0.1
+      },
+      "grade_0_1_23": {
+        "labels": [
+          "grade_0",
+          "grade_1",
+          "grade_2_or_3"
+        ],
+        "confusion_matrix": [
+          [
+            40,
+            45,
+            8
+          ],
+          [
+            13,
+            73,
+            42
+          ],
+          [
+            0,
+            21,
+            132
+          ]
+        ],
+        "exact_accuracy": 0.6550802139037433,
+        "balanced_accuracy": 0.6210550416403121,
+        "macro_f1": 0.6276071287909128,
+        "per_class": {
+          "grade_0": {
+            "precision": 0.7547169811320755,
+            "recall_sensitivity": 0.43010752688172044,
+            "specificity": 0.9537366548042705,
+            "f1": 0.5479452054794521,
+            "support": 93
+          },
+          "grade_1": {
+            "precision": 0.5251798561151079,
+            "recall_sensitivity": 0.5703125,
+            "specificity": 0.7317073170731707,
+            "f1": 0.5468164794007491,
+            "support": 128
+          },
+          "grade_2_or_3": {
+            "precision": 0.7252747252747253,
+            "recall_sensitivity": 0.8627450980392157,
+            "specificity": 0.7737556561085973,
+            "f1": 0.7880597014925372,
+            "support": 153
+          }
+        }
+      },
+      "continuous_area": {
+        "mae_mm2": 3.000793996341726,
+        "rmse_mm2": 3.8258739251826754,
+        "signed_bias_mm2": -0.13450482949853582,
+        "bland_altman_lower_mm2": -7.63862108439668,
+        "bland_altman_upper_mm2": 7.36961142539961,
+        "within_1_mm2": 0.17914438502673796,
+        "within_2_mm2": 0.4304812834224599
+      },
+      "area_derived_light_moderate_severe": {
+        "definition": {
+          "light": "area > 16 mm2",
+          "moderate": "12 < area <= 16 mm2",
+          "severe": "area <= 12 mm2"
+        },
+        "reference_support": {
+          "light": 364,
+          "moderate": 5,
+          "severe": 5
+        },
+        "predicted_support": {
+          "light": 364,
+          "moderate": 8,
+          "severe": 2
+        },
+        "metrics": {
+          "labels": [
+            "light",
+            "moderate",
+            "severe"
+          ],
+          "confusion_matrix": [
+            [
+              360,
+              4,
+              0
+            ],
+            [
+              4,
+              0,
+              1
+            ],
+            [
+              0,
+              4,
+              1
+            ]
+          ],
+          "exact_accuracy": 0.9652406417112299,
+          "balanced_accuracy": 0.3963369963369963,
+          "macro_f1": 0.42490842490842495,
+          "per_class": {
+            "light": {
+              "precision": 0.989010989010989,
+              "recall_sensitivity": 0.989010989010989,
+              "specificity": 0.6,
+              "f1": 0.989010989010989,
+              "support": 364
+            },
+            "moderate": {
+              "precision": 0.0,
+              "recall_sensitivity": 0.0,
+              "specificity": 0.978319783197832,
+              "f1": 0.0,
+              "support": 5
+            },
+            "severe": {
+              "precision": 0.5,
+              "recall_sensitivity": 0.2,
+              "specificity": 0.997289972899729,
+              "f1": 0.28571428571428575,
+              "support": 5
+            }
+          }
+        }
+      }
+    },
+    "role": "delivered because continuous area is primary"
+  },
+  "lowest_observed_area_error": {
+    "epoch": 14,
+    "continuous_area": {
+      "mae_mm2": 2.9997279312521377,
+      "rmse_mm2": 3.8045230312096647,
+      "signed_bias_mm2": -0.45684442800634045,
+      "bland_altman_lower_mm2": -7.869670791114633,
+      "bland_altman_upper_mm2": 6.955981935101951,
+      "within_1_mm2": 0.24331550802139038,
+      "within_2_mm2": 0.4037433155080214
+    },
+    "note": "metrics retained in history; per-epoch checkpoint was not persisted"
+  }
+}

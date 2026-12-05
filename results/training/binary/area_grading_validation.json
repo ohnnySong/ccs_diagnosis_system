@@ -1,0 +1,97 @@
+{
+  "schema_version": "ccs.area-derived-grading.v4.validation.v1",
+  "checkpoint_epoch": 7,
+  "scope": "internal_validation",
+  "record_count": 374,
+  "test_accessed": false,
+  "class_definition": {
+    "light": "opening_area_mm2 > 16",
+    "moderate": "12 < opening_area_mm2 <= 16",
+    "severe": "opening_area_mm2 <= 12"
+  },
+  "reference_support": {
+    "light": 364,
+    "moderate": 5,
+    "severe": 5
+  },
+  "predicted_support": {
+    "light": 369,
+    "moderate": 5,
+    "severe": 0
+  },
+  "grading": {
+    "labels": [
+      "light",
+      "moderate",
+      "severe"
+    ],
+    "confusion_matrix": [
+      [
+        363,
+        1,
+        0
+      ],
+      [
+        5,
+        0,
+        0
+      ],
+      [
+        1,
+        4,
+        0
+      ]
+    ],
+    "exact_accuracy": 0.9705882352941176,
+    "balanced_accuracy": 0.3324175824175824,
+    "macro_f1": 0.33015006821282394,
+    "per_class": {
+      "light": {
+        "precision": 0.983739837398374,
+        "recall_sensitivity": 0.9972527472527473,
+        "specificity": 0.4,
+        "f1": 0.9904502046384719,
+        "support": 364
+      },
+      "moderate": {
+        "precision": 0.0,
+        "recall_sensitivity": 0.0,
+        "specificity": 0.986449864498645,
+        "f1": 0.0,
+        "support": 5
+      },
+      "severe": {
+        "precision": 0.0,
+        "recall_sensitivity": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "support": 5
+      }
+    },
+    "moderate_or_severe": {
+      "definition": "reference severity is moderate or severe",
+      "confusion_matrix": [
+        [
+          363,
+          1
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "sensitivity": 0.4,
+      "specificity": 0.9972527472527473,
+      "accuracy": 0.9812834224598931
+    }
+  },
+  "continuous_area": {
+    "mae_mm2": 3.117862697591119,
+    "rmse_mm2": 3.9329130696759993,
+    "signed_bias_mm2": 0.387935935494734,
+    "bland_altman_lower_mm2": -7.29325782765076,
+    "bland_altman_upper_mm2": 8.069129698640229,
+    "within_1_mm2": 0.22994652406417113,
+    "within_2_mm2": 0.4197860962566845
+  }
+}

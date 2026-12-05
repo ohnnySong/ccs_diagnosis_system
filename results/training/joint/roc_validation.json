@@ -1,0 +1,29 @@
+{
+  "schema_version": "ccs.grade-0-1-23.roc.v1",
+  "scope": "internal_validation",
+  "checkpoint_epoch": 8,
+  "record_count": 374,
+  "macro_roc_auc_ovr": 0.8414157901229208,
+  "weighted_roc_auc_ovr": 0.8451277632725742,
+  "per_class": {
+    "grade_0": {
+      "roc_auc_ovr": 0.8562354111659587,
+      "average_precision_ovr": 0.7100625396979979,
+      "positive_records": 93,
+      "negative_records": 281
+    },
+    "grade_1": {
+      "roc_auc_ovr": 0.7503175813008128,
+      "average_precision_ovr": 0.5395323281193853,
+      "positive_records": 128,
+      "negative_records": 246
+    },
+    "grade_2_or_3": {
+      "roc_auc_ovr": 0.9176943779019904,
+      "average_precision_ovr": 0.912681193886158,
+      "positive_records": 153,
+      "negative_records": 221
+    }
+  },
+  "test_accessed": false
+}

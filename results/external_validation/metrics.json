@@ -1,0 +1,808 @@
+{
+  "schema_version": "ccs.external-validation.v1",
+  "status": "complete",
+  "evidence_type": "newly_run",
+  "scope": "external_validation_inference_only",
+  "training_or_finetuning_performed": false,
+  "external_threshold_or_checkpoint_selection_performed": false,
+  "environment": {
+    "timestamp_local": "2026-11-30T20:13:39.662447+08:00",
+    "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:21:38) [GCC 14.3.0]",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.31",
+    "machine": "x86_64",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "cuda_runtime": "12.8",
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "device_capability": [
+      8,
+      9
+    ],
+    "device_memory_bytes": 8585216000,
+    "numpy": "2.5.4",
+    "pillow": "13.0.0",
+    "sklearn": "1.9.1",
+    "precision": "CUDA float16 autocast; outputs converted to float32 before metrics",
+    "timestamp_finished_local": "2026-11-30T20:14:07.600599+08:00",
+    "duration_seconds": 27.938152
+  },
+  "input": {
+    "data_root": "tmp/external_val_20261130",
+    "image_file_count": 592,
+    "evaluated_image_count": 200,
+    "excluded_image_count": 392,
+    "patient_group_count": 104,
+    "distributions": {
+      "source_grade": {
+        "0": 37,
+        "1": 65,
+        "2": 67,
+        "3": 31
+      },
+      "three_class": {
+        "grade_0": 37,
+        "grade_1": 65,
+        "grade_2_or_3": 98
+      },
+      "binary": {
+        "light": 102,
+        "moderate_or_severe": 98
+      },
+      "area_reference_grade": {
+        "light": 194,
+        "moderate": 2,
+        "severe": 4
+      },
+      "area_predicted_grade": {
+        "light": 195,
+        "moderate": 4,
+        "severe": 1
+      },
+      "exclusions": {
+        "NA_label": 391,
+        "filename_parse_failure": 1
+      },
+      "group_basis": {
+        "acquisition_date_proxy": 30,
+        "short_filename_identifier": 21,
+        "stable_medical_record_id": 56,
+        "stable_patient_or_encounter_id": 93
+      }
+    },
+    "parsing": {
+      "labelled_regex": "^(?P<wtw>\\d+(?:\\.\\d+)?)_(?P<body>.+?)_(?P<grade>[0-3])_(?P<area>\\d+(?:\\.\\d+)?)\\.(?P<ext>jpe?g|png)$",
+      "NA_regex": "^(?P<wtw>\\d+(?:\\.\\d+)?)_(?P<body>.+?)_NA\\.(?P<ext>jpe?g|png)$",
+      "flags": "re.IGNORECASE; fullmatch",
+      "sample_10_verified": true
+    },
+    "preprocessing": {
+      "implementation": "ccs_model.train_v4.CcsDataset(train=False)",
+      "size": [
+        320,
+        320
+      ],
+      "resize": "EXIF transpose; RGB; PIL thumbnail LANCZOS preserving aspect ratio; centered black canvas",
+      "center_crop_or_stretch": false,
+      "top_left_mask": "tensor[:, :round(320*0.06), :round(320*0.35)] = 0",
+      "normalization": "ImageNet mean [0.485,0.456,0.406], std [0.229,0.224,0.225]",
+      "wtw": "per-image filename WTW passed to model",
+      "compute_geometry": false
+    }
+  },
+  "checkpoints": {
+    "joint": {
+      "path": "ccs_013_area_v4/runs/full_area_primary_seed20260922/checkpoint_best.pt",
+      "sha256": "9d0b2b8c2cb07c8914f9433aed340f11ea202ee2386880a7ffbdb828f1d5f43a",
+      "epoch": 8,
+      "architecture": "ccs.grade-0-1-23-area.v4",
+      "internal_validation": {
+        "loss": 0.916289341576556,
+        "selection_score": 0.6782881491778474,
+        "selection_components": {
+          "area_mae_score_weight": 0.5,
+          "area_rmse_score_weight": 0.2,
+          "grade_macro_f1_weight": 0.2,
+          "grade_balanced_accuracy_weight": 0.1
+        },
+        "grade_0_1_23": {
+          "labels": [
+            "grade_0",
+            "grade_1",
+            "grade_2_or_3"
+          ],
+          "confusion_matrix": [
+            [
+              55,
+              33,
+              5
+            ],
+            [
+              22,
+              75,
+              31
+            ],
+            [
+              1,
+              20,
+              132
+            ]
+          ],
+          "exact_accuracy": 0.7005347593582888,
+          "balanced_accuracy": 0.6800268158338604,
+          "macro_f1": 0.6838807534477419,
+          "per_class": {
+            "grade_0": {
+              "precision": 0.7051282051282052,
+              "recall_sensitivity": 0.5913978494623656,
+              "specificity": 0.9181494661921709,
+              "f1": 0.6432748538011697,
+              "support": 93
+            },
+            "grade_1": {
+              "precision": 0.5859375,
+              "recall_sensitivity": 0.5859375,
+              "specificity": 0.7845528455284553,
+              "f1": 0.5859375,
+              "support": 128
+            },
+            "grade_2_or_3": {
+              "precision": 0.7857142857142857,
+              "recall_sensitivity": 0.8627450980392157,
+              "specificity": 0.8371040723981901,
+              "f1": 0.8224299065420562,
+              "support": 153
+            }
+          }
+        },
+        "continuous_area": {
+          "mae_mm2": 3.1989110306622512,
+          "rmse_mm2": 3.9927078937184666,
+          "signed_bias_mm2": -0.9249905456196178,
+          "bland_altman_lower_mm2": -8.547993261819578,
+          "bland_altman_upper_mm2": 6.698012170580341,
+          "within_1_mm2": 0.17379679144385027,
+          "within_2_mm2": 0.3850267379679144
+        },
+        "area_derived_light_moderate_severe": {
+          "definition": {
+            "light": "area > 16 mm2",
+            "moderate": "12 < area <= 16 mm2",
+            "severe": "area <= 12 mm2"
+          },
+          "reference_support": {
+            "light": 364,
+            "moderate": 5,
+            "severe": 5
+          },
+          "predicted_support": {
+            "light": 360,
+            "moderate": 11,
+            "severe": 3
+          },
+          "metrics": {
+            "labels": [
+              "light",
+              "moderate",
+              "severe"
+            ],
+            "confusion_matrix": [
+              [
+                359,
+                4,
+                1
+              ],
+              [
+                1,
+                3,
+                1
+              ],
+              [
+                0,
+                4,
+                1
+              ]
+            ],
+            "exact_accuracy": 0.9705882352941176,
+            "balanced_accuracy": 0.5954212454212454,
+            "macro_f1": 0.5389042357274402,
+            "per_class": {
+              "light": {
+                "precision": 0.9972222222222222,
+                "recall_sensitivity": 0.9862637362637363,
+                "specificity": 0.9,
+                "f1": 0.9917127071823205,
+                "support": 364
+              },
+              "moderate": {
+                "precision": 0.2727272727272727,
+                "recall_sensitivity": 0.6,
+                "specificity": 0.978319783197832,
+                "f1": 0.37499999999999994,
+                "support": 5
+              },
+              "severe": {
+                "precision": 0.3333333333333333,
+                "recall_sensitivity": 0.2,
+                "specificity": 0.994579945799458,
+                "f1": 0.25,
+                "support": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    "binary": {
+      "path": "ccs_binary_v4/runs/full_seed20260922/checkpoint_best.pt",
+      "sha256": "67c9b29591edeba3a423d59f411a2f856978eb3b6ce95b0a8d5ee7f6f3b7fc5f",
+      "epoch": 7,
+      "architecture": "ccs.binary-area.v4",
+      "internal_validation": {
+        "loss": 0.9591465726930727,
+        "selection_score": 0.838787290899442,
+        "binary": {
+          "labels": [
+            "light",
+            "moderate_or_severe"
+          ],
+          "confusion_matrix": [
+            [
+              197,
+              24
+            ],
+            [
+              24,
+              129
+            ]
+          ],
+          "accuracy": 0.8716577540106952,
+          "sensitivity": 0.8431372549019608,
+          "specificity": 0.8914027149321267,
+          "precision": 0.8431372549019608,
+          "f1": 0.8431372549019607,
+          "auroc": 0.9192174607399521,
+          "auprc": 0.9292818966639623
+        },
+        "opening_area": {
+          "mae_mm2": 3.1175292532711745,
+          "rmse_mm2": 3.932770452276338,
+          "signed_bias_mm2": 0.3880192621506472,
+          "bland_altman_lower_mm2": -7.292877012082905,
+          "bland_altman_upper_mm2": 8.0689155363842,
+          "within_1_mm2": 0.22994652406417113,
+          "within_2_mm2": 0.4197860962566845
+        }
+      }
+    }
+  },
+  "protocol": {
+    "three_class": "source 0 -> grade_0; source 1 -> grade_1; source 2/3 -> grade_2_or_3; joint severity argmax",
+    "binary_primary": "dedicated binary sigmoid head directly estimates P(moderate)+P(severe); threshold fixed at 0.5; AUPRC uses sklearn threshold-grouped average precision",
+    "joint_collapsed_secondary": "joint severity probabilities P(moderate)+P(severe); threshold fixed at 0.5; no model selection",
+    "area": "joint opening_area_mm2 regression output",
+    "area_grading": "light >16; moderate 12<area<=16; severe <=12 mm2; no threshold tuning",
+    "aggregation": "image-level point estimates; patient-group bootstrap"
+  },
+  "results": {
+    "three_class": {
+      "labels": [
+        "grade_0",
+        "grade_1",
+        "grade_2_or_3"
+      ],
+      "confusion_matrix": [
+        [
+          14,
+          19,
+          4
+        ],
+        [
+          3,
+          49,
+          13
+        ],
+        [
+          0,
+          12,
+          86
+        ]
+      ],
+      "exact_accuracy": 0.745,
+      "balanced_accuracy": 0.6699251842108985,
+      "macro_f1": 0.6833673268396206,
+      "per_class": {
+        "grade_0": {
+          "precision": 0.8235294117647058,
+          "recall_sensitivity": 0.3783783783783784,
+          "specificity": 0.9815950920245399,
+          "f1": 0.5185185185185186,
+          "support": 37
+        },
+        "grade_1": {
+          "precision": 0.6125,
+          "recall_sensitivity": 0.7538461538461538,
+          "specificity": 0.7703703703703704,
+          "f1": 0.6758620689655173,
+          "support": 65
+        },
+        "grade_2_or_3": {
+          "precision": 0.8349514563106796,
+          "recall_sensitivity": 0.8775510204081632,
+          "specificity": 0.8333333333333334,
+          "f1": 0.8557213930348259,
+          "support": 98
+        }
+      }
+    },
+    "binary": {
+      "labels": [
+        "light",
+        "moderate_or_severe"
+      ],
+      "confusion_matrix": [
+        [
+          89,
+          13
+        ],
+        [
+          25,
+          73
+        ]
+      ],
+      "accuracy": 0.81,
+      "sensitivity": 0.7448979591836735,
+      "specificity": 0.8725490196078431,
+      "precision": 0.8488372093023255,
+      "f1": 0.7934782608695652,
+      "auroc": 0.8914565826330533,
+      "auprc": 0.8696917130979215,
+      "auprc_project_custom_tie_order": 0.9175171364120895
+    },
+    "joint_collapsed_secondary": {
+      "labels": [
+        "light",
+        "moderate_or_severe"
+      ],
+      "confusion_matrix": [
+        [
+          17,
+          85
+        ],
+        [
+          0,
+          98
+        ]
+      ],
+      "accuracy": 0.575,
+      "sensitivity": 1.0,
+      "specificity": 0.16666666666666666,
+      "precision": 0.5355191256830601,
+      "f1": 0.697508896797153,
+      "auroc": 0.7416966786714686,
+      "auprc": 0.7253095713229236,
+      "auprc_project_custom_tie_order": 0.725309571322924
+    },
+    "area": {
+      "mae_mm2": 4.572745549301147,
+      "rmse_mm2": 6.1979508437036195,
+      "signed_bias_mm2": -0.8133076751556396,
+      "bland_altman_lower_mm2": -12.886468494155068,
+      "bland_altman_upper_mm2": 11.259853143843788,
+      "within_1_mm2": 0.125,
+      "within_2_mm2": 0.295
+    },
+    "area_grading": {
+      "labels": [
+        "light",
+        "moderate",
+        "severe"
+      ],
+      "confusion_matrix": [
+        [
+          191,
+          3,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "exact_accuracy": 0.96,
+      "balanced_accuracy": 0.4948453608247423,
+      "macro_f1": 0.43844615824050265,
+      "per_class": {
+        "light": {
+          "precision": 0.9794871794871794,
+          "recall_sensitivity": 0.9845360824742269,
+          "specificity": 0.3333333333333333,
+          "f1": 0.9820051413881747,
+          "support": 194
+        },
+        "moderate": {
+          "precision": 0.25,
+          "recall_sensitivity": 0.5,
+          "specificity": 0.9848484848484849,
+          "f1": 0.3333333333333333,
+          "support": 2
+        },
+        "severe": {
+          "precision": 0.0,
+          "recall_sensitivity": 0.0,
+          "specificity": 0.9948979591836735,
+          "f1": 0.0,
+          "support": 4
+        }
+      }
+    }
+  },
+  "bootstrap": {
+    "method": "nonparametric patient-cluster bootstrap with replacement; all images/eyes from a sampled group stay together",
+    "repetitions_requested": 2000,
+    "seed": 20261130,
+    "patient_group_count": 104,
+    "interval_type": "two-sided 95% percentile interval",
+    "intervals": {
+      "three_class.accuracy": {
+        "lower": 0.6702087158440436,
+        "upper": 0.8080808080808081,
+        "valid_replicates": 2000
+      },
+      "three_class.balanced_accuracy": {
+        "lower": 0.5945584236680264,
+        "upper": 0.7453621769769252,
+        "valid_replicates": 2000
+      },
+      "three_class.macro_f1": {
+        "lower": 0.5933204825078816,
+        "upper": 0.7593876117119219,
+        "valid_replicates": 2000
+      },
+      "binary.sensitivity": {
+        "lower": 0.65,
+        "upper": 0.8349514563106796,
+        "valid_replicates": 2000
+      },
+      "binary.specificity": {
+        "lower": 0.7888782051282051,
+        "upper": 0.9394004702194357,
+        "valid_replicates": 2000
+      },
+      "binary.accuracy": {
+        "lower": 0.7421052631578947,
+        "upper": 0.8681908877507468,
+        "valid_replicates": 2000
+      },
+      "binary.auroc": {
+        "lower": 0.8359056561015253,
+        "upper": 0.9349401452474458,
+        "valid_replicates": 2000
+      },
+      "binary.auprc": {
+        "lower": 0.7794018771286906,
+        "upper": 0.9345308831117646,
+        "valid_replicates": 2000
+      },
+      "area.mae_mm2": {
+        "lower": 3.8848449897673234,
+        "upper": 5.258488108301344,
+        "valid_replicates": 2000
+      },
+      "area.rmse_mm2": {
+        "lower": 5.227878920257678,
+        "upper": 7.137809583323255,
+        "valid_replicates": 2000
+      },
+      "area.signed_bias_mm2": {
+        "lower": -1.9843011089660403,
+        "upper": 0.41012944467575396,
+        "valid_replicates": 2000
+      },
+      "area.bland_altman_lower_mm2": {
+        "lower": -15.177957434535145,
+        "upper": -10.452130514519565,
+        "valid_replicates": 2000
+      },
+      "area.bland_altman_upper_mm2": {
+        "lower": 9.29357585358423,
+        "upper": 13.095387924074595,
+        "valid_replicates": 2000
+      },
+      "area.within_1_mm2": {
+        "lower": 0.08332423580786026,
+        "upper": 0.17368482826785275,
+        "valid_replicates": 2000
+      },
+      "area.within_2_mm2": {
+        "lower": 0.22043010752688172,
+        "upper": 0.3705738922261875,
+        "valid_replicates": 2000
+      },
+      "area_grading.accuracy": {
+        "lower": 0.9278257037551413,
+        "upper": 0.985781990521327,
+        "valid_replicates": 2000
+      },
+      "area_grading.balanced_accuracy": {
+        "lower": 0.32178074150698655,
+        "upper": 0.6652048379682831,
+        "valid_replicates": 2000
+      },
+      "area_grading.macro_f1": {
+        "lower": 0.32334241598546776,
+        "upper": 0.6263245382814155,
+        "valid_replicates": 2000
+      }
+    }
+  },
+  "top10_area_errors": [
+    {
+      "sample_id": "EXT0011",
+      "deidentified_filename": "10.9_EXT0011_0_48.784.jpg",
+      "original_width": 3264,
+      "original_height": 2448,
+      "wtw_mm": 10.9,
+      "source_grade": 0,
+      "three_class": 0,
+      "binary": 0,
+      "area_mm2": 48.784,
+      "area_grade": 0,
+      "group_basis": "stable_patient_or_encounter_id",
+      "patient_group_id": "G069",
+      "joint_p_grade_0": 0.9885743856430054,
+      "joint_p_grade_1": 0.004059853032231331,
+      "joint_p_grade_2_or_3": 0.007365815807133913,
+      "joint_collapsed_probability": 0.011425668373703957,
+      "pred_area_mm2": 26.903385162353516,
+      "binary_positive_probability": 9.059906005859375e-06,
+      "pred_three_class": 0,
+      "pred_binary": 0,
+      "joint_collapsed_pred": 0,
+      "area_error_mm2": -21.880614837646483,
+      "abs_area_error_mm2": 21.880614837646483,
+      "pred_area_grade": 0
+    },
+    {
+      "sample_id": "EXT0030",
+      "deidentified_filename": "11.3_EXT0030_2_4.610.jpg",
+      "original_width": 3945,
+      "original_height": 2620,
+      "wtw_mm": 11.3,
+      "source_grade": 2,
+      "three_class": 2,
+      "binary": 1,
+      "area_mm2": 4.61,
+      "area_grade": 2,
+      "group_basis": "stable_medical_record_id",
+      "patient_group_id": "G016",
+      "joint_p_grade_0": 0.06442203372716904,
+      "joint_p_grade_1": 0.3285227417945862,
+      "joint_p_grade_2_or_3": 0.6070551872253418,
+      "joint_collapsed_probability": 0.935577929019928,
+      "pred_area_mm2": 25.516178131103516,
+      "binary_positive_probability": 0.9814453125,
+      "pred_three_class": 2,
+      "pred_binary": 1,
+      "joint_collapsed_pred": 1,
+      "area_error_mm2": 20.906178131103516,
+      "abs_area_error_mm2": 20.906178131103516,
+      "pred_area_grade": 0
+    },
+    {
+      "sample_id": "EXT0002",
+      "deidentified_filename": "10.8_EXT0002_1_10.8.jpg",
+      "original_width": 2592,
+      "original_height": 1944,
+      "wtw_mm": 10.8,
+      "source_grade": 1,
+      "three_class": 1,
+      "binary": 0,
+      "area_mm2": 10.8,
+      "area_grade": 2,
+      "group_basis": "acquisition_date_proxy",
+      "patient_group_id": "G002",
+      "joint_p_grade_0": 0.027689561247825623,
+      "joint_p_grade_1": 0.9609577655792236,
+      "joint_p_grade_2_or_3": 0.011352681554853916,
+      "joint_collapsed_probability": 0.9723104238510132,
+      "pred_area_mm2": 31.01097869873047,
+      "binary_positive_probability": 1.9669532775878906e-06,
+      "pred_three_class": 1,
+      "pred_binary": 0,
+      "joint_collapsed_pred": 1,
+      "area_error_mm2": 20.210978698730468,
+      "abs_area_error_mm2": 20.210978698730468,
+      "pred_area_grade": 0
+    },
+    {
+      "sample_id": "EXT0010",
+      "deidentified_filename": "10.9_EXT0010_0_50.834.jpg",
+      "original_width": 3264,
+      "original_height": 2448,
+      "wtw_mm": 10.9,
+      "source_grade": 0,
+      "three_class": 0,
+      "binary": 0,
+      "area_mm2": 50.834,
+      "area_grade": 0,
+      "group_basis": "stable_patient_or_encounter_id",
+      "patient_group_id": "G069",
+      "joint_p_grade_0": 0.997890293598175,
+      "joint_p_grade_1": 0.0006049800431355834,
+      "joint_p_grade_2_or_3": 0.001504669082351029,
+      "joint_collapsed_probability": 0.0021096491254866123,
+      "pred_area_mm2": 33.44431686401367,
+      "binary_positive_probability": 1.1920928955078125e-07,
+      "pred_three_class": 0,
+      "pred_binary": 0,
+      "joint_collapsed_pred": 0,
+      "area_error_mm2": -17.38968313598633,
+      "abs_area_error_mm2": 17.38968313598633,
+      "pred_area_grade": 0
+    },
+    {
+      "sample_id": "EXT0576",
+      "deidentified_filename": "12.3_EXT0576_3_21.544.jpg",
+      "original_width": 3945,
+      "original_height": 2620,
+      "wtw_mm": 12.3,
+      "source_grade": 3,
+      "three_class": 2,
+      "binary": 1,
+      "area_mm2": 21.544,
+      "area_grade": 0,
+      "group_basis": "stable_medical_record_id",
+      "patient_group_id": "G027",
+      "joint_p_grade_0": 0.046209465712308884,
+      "joint_p_grade_1": 0.8442579507827759,
+      "joint_p_grade_2_or_3": 0.10953255742788315,
+      "joint_collapsed_probability": 0.9537904858589172,
+      "pred_area_mm2": 38.893646240234375,
+      "binary_positive_probability": 0.89892578125,
+      "pred_three_class": 1,
+      "pred_binary": 1,
+      "joint_collapsed_pred": 1,
+      "area_error_mm2": 17.349646240234375,
+      "abs_area_error_mm2": 17.349646240234375,
+      "pred_area_grade": 0
+    },
+    {
+      "sample_id": "EXT0497",
+      "deidentified_filename": "11.8_EXT0497_2_8.802.jpg",
+      "original_width": 2592,
+      "original_height": 1728,
+      "wtw_mm": 11.8,
+      "source_grade": 2,
+      "three_class": 2,
+      "binary": 1,
+      "area_mm2": 8.802,
+      "area_grade": 2,
+      "group_basis": "short_filename_identifier",
+      "patient_group_id": "G103",
+      "joint_p_grade_0": 0.04687640070915222,
+      "joint_p_grade_1": 0.10748468339443207,
+      "joint_p_grade_2_or_3": 0.8456389307975769,
+      "joint_collapsed_probability": 0.9531236290931702,
+      "pred_area_mm2": 24.730737686157227,
+      "binary_positive_probability": 0.007904052734375,
+      "pred_three_class": 2,
+      "pred_binary": 0,
+      "joint_collapsed_pred": 1,
+      "area_error_mm2": 15.928737686157227,
+      "abs_area_error_mm2": 15.928737686157227,
+      "pred_area_grade": 0
+    },
+    {
+      "sample_id": "EXT0571",
+      "deidentified_filename": "12.3_EXT0571_0_50.467.jpg",
+      "original_width": 2592,
+      "original_height": 1944,
+      "wtw_mm": 12.3,
+      "source_grade": 0,
+      "three_class": 0,
+      "binary": 0,
+      "area_mm2": 50.467,
+      "area_grade": 0,
+      "group_basis": "stable_patient_or_encounter_id",
+      "patient_group_id": "G052",
+      "joint_p_grade_0": 0.17092427611351013,
+      "joint_p_grade_1": 0.24936212599277496,
+      "joint_p_grade_2_or_3": 0.5797135233879089,
+      "joint_collapsed_probability": 0.8290756344795227,
+      "pred_area_mm2": 35.31085205078125,
+      "binary_positive_probability": 0.7392578125,
+      "pred_three_class": 2,
+      "pred_binary": 1,
+      "joint_collapsed_pred": 1,
+      "area_error_mm2": -15.156147949218749,
+      "abs_area_error_mm2": 15.156147949218749,
+      "pred_area_grade": 0
+    },
+    {
+      "sample_id": "EXT0507",
+      "deidentified_filename": "11.9_EXT0507_0_43.568.jpg",
+      "original_width": 3264,
+      "original_height": 2448,
+      "wtw_mm": 11.9,
+      "source_grade": 0,
+      "three_class": 0,
+      "binary": 0,
+      "area_mm2": 43.568,
+      "area_grade": 0,
+      "group_basis": "stable_patient_or_encounter_id",
+      "patient_group_id": "G079",
+      "joint_p_grade_0": 0.9811394810676575,
+      "joint_p_grade_1": 0.015363219194114208,
+      "joint_p_grade_2_or_3": 0.0034973162692040205,
+      "joint_collapsed_probability": 0.018860535696148872,
+      "pred_area_mm2": 29.542415618896484,
+      "binary_positive_probability": 2.4437904357910156e-06,
+      "pred_three_class": 0,
+      "pred_binary": 0,
+      "joint_collapsed_pred": 0,
+      "area_error_mm2": -14.025584381103513,
+      "abs_area_error_mm2": 14.025584381103513,
+      "pred_area_grade": 0
+    },
+    {
+      "sample_id": "EXT0510",
+      "deidentified_filename": "11.9_EXT0510_0_48.106.jpg",
+      "original_width": 3264,
+      "original_height": 2448,
+      "wtw_mm": 11.9,
+      "source_grade": 0,
+      "three_class": 0,
+      "binary": 0,
+      "area_mm2": 48.106,
+      "area_grade": 0,
+      "group_basis": "stable_patient_or_encounter_id",
+      "patient_group_id": "G079",
+      "joint_p_grade_0": 0.997617781162262,
+      "joint_p_grade_1": 0.0005083113792352378,
+      "joint_p_grade_2_or_3": 0.0018739087972790003,
+      "joint_collapsed_probability": 0.002382220234721899,
+      "pred_area_mm2": 34.14059066772461,
+      "binary_positive_probability": 5.960464477539063e-08,
+      "pred_three_class": 0,
+      "pred_binary": 0,
+      "joint_collapsed_pred": 0,
+      "area_error_mm2": -13.965409332275392,
+      "abs_area_error_mm2": 13.965409332275392,
+      "pred_area_grade": 0
+    },
+    {
+      "sample_id": "EXT0310",
+      "deidentified_filename": "11.3_EXT0310_1_46.465.jpg",
+      "original_width": 3945,
+      "original_height": 2620,
+      "wtw_mm": 11.3,
+      "source_grade": 1,
+      "three_class": 1,
+      "binary": 0,
+      "area_mm2": 46.465,
+      "area_grade": 0,
+      "group_basis": "stable_medical_record_id",
+      "patient_group_id": "G025",
+      "joint_p_grade_0": 0.093142069876194,
+      "joint_p_grade_1": 0.861762285232544,
+      "joint_p_grade_2_or_3": 0.04509557783603668,
+      "joint_collapsed_probability": 0.9068578481674194,
+      "pred_area_mm2": 33.169471740722656,
+      "binary_positive_probability": 4.649162292480469e-06,
+      "pred_three_class": 1,
+      "pred_binary": 0,
+      "joint_collapsed_pred": 1,
+      "area_error_mm2": -13.295528259277347,
+      "abs_area_error_mm2": 13.295528259277347,
+      "pred_area_grade": 0
+    }
+  ],
+  "privacy": "Output sample filenames and group IDs are deidentified; raw patient identifiers and images are not exported"
+}

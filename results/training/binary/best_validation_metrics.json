@@ -1,0 +1,45 @@
+{
+  "schema_version": "ccs.binary-area.v4.validation.v1",
+  "checkpoint_role": "validation-selected-best",
+  "epoch": 7,
+  "binary_definition": "light (historical grades 0/1) vs moderate_or_severe (2/3)",
+  "validation": {
+    "loss": 0.9591465726930727,
+    "selection_score": 0.838787290899442,
+    "binary": {
+      "labels": [
+        "light",
+        "moderate_or_severe"
+      ],
+      "confusion_matrix": [
+        [
+          197,
+          24
+        ],
+        [
+          24,
+          129
+        ]
+      ],
+      "accuracy": 0.8716577540106952,
+      "sensitivity": 0.8431372549019608,
+      "specificity": 0.8914027149321267,
+      "precision": 0.8431372549019608,
+      "f1": 0.8431372549019607,
+      "auroc": 0.9192174607399521,
+      "auprc": 0.9292818966639623
+    },
+    "opening_area": {
+      "mae_mm2": 3.1175292532711745,
+      "rmse_mm2": 3.932770452276338,
+      "signed_bias_mm2": 0.3880192621506472,
+      "bland_altman_lower_mm2": -7.292877012082905,
+      "bland_altman_upper_mm2": 8.0689155363842,
+      "within_1_mm2": 0.22994652406417113,
+      "within_2_mm2": 0.4197860962566845
+    }
+  },
+  "train_records": 1097,
+  "validation_records": 374,
+  "test_accessed": false
+}

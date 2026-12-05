@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "best_selection_score": 0.838787290899442,
+  "epochs_completed": 14,
+  "train_records": 1097,
+  "validation_records": 374,
+  "test_accessed": false
+}

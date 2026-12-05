@@ -1,0 +1,79 @@
+schema_version: ccs.multitask.v4
+development_status: architecture-only-not-trained
+task: CCS
+
+labels:
+  source_grade_mapping:
+    grade_0: light
+    grade_1: light
+    grade_2: moderate
+    grade_3: severe
+  severity_classes: [light, moderate, severe]
+  collapsed_endpoint:
+    negative: light
+    positive: [moderate, severe]
+    probability: P(moderate) + P(severe)
+    threshold: 0.5
+
+model:
+  implementation: ccs_model.architecture_v4.CcsMultiTaskV4
+  encoder: torchvision_convnext_tiny
+  pretrained: true
+  decoder: feature_pyramid
+  decoder_width: 128
+  heads:
+    - three_class_severity
+    - wtw_normalized_area_regression
+    - opening_mask
+    - wtw_horizontal_endpoint_heatmaps
+  severity_features:
+    - global_encoder_pool
+    - opening_boundary_pool
+    - geometry_features
+  head_dropout: 0.25
+
+measurement:
+  primary_output: opening_area_mm2
+  current_training_method: wtw_normalized_area_regression
+  dense_label_upgrade_method: opening_mask_pixels_divided_by_squared_wtw_diameter_pixels_times_squared_wtw_mm
+  default_wtw_mm: 11.3
+  prefer_supplied_wtw_diameter_px: true
+  resizing: isotropic_letterbox_only
+  auxiliary_outputs:
+    - opening_area_regression_mm2
+    - opening_area_geometric_mm2
+    - opening_mask_probability
+    - wtw_endpoints_xy
+    - wtw_diameter_px
+    - area_scale_diameter_px
+    - measurement_confidence
+
+evaluation:
+  severity_three_class:
+    - confusion_matrix
+    - exact_accuracy
+    - balanced_accuracy
+    - macro_f1
+    - per_class_precision
+    - per_class_recall_sensitivity
+    - per_class_specificity
+    - per_class_f1
+  moderate_or_severe_binary:
+    - confusion_matrix
+    - sensitivity
+    - specificity
+    - accuracy
+    - auroc
+    - auprc
+  opening_area:
+    - mae_mm2
+    - rmse_mm2
+    - signed_bias_mm2
+    - bland_altman_limits_mm2
+    - within_1_mm2
+    - within_2_mm2
+
+training:
+  enabled: true
+  dense_geometry_supervision: false
+  note: train severity and normalized-area heads; keep geometric decoder frozen until dense labels exist
