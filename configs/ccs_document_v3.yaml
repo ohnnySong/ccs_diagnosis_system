@@ -1,0 +1,34 @@
+schema_version: ccs.document-v3.rules.v1
+source_document: CCS影像手工标注与AI模型任务逻辑文档.pdf v3.0
+
+quality:
+  not_assessable_suffix: _NA
+  downstream_outputs_when_not_assessable: null
+
+opacity:
+  classes: [0, 1, 2, 3]
+  external_validation_task: four_class
+  independent_of_opening_area: true
+
+opening_area:
+  unit: mm2
+  required_for_all_gradable_images: true
+  formula: opening_pixels * (WTW_mm / WTW_pixels)^2
+  default_wtw_mm_when_not_uniquely_reliable: 11.3
+  evaluation_strata:
+    area_gt20: A > 20
+    area_16_to_20: 16 < A <= 20
+    area_le16: A <= 16
+
+final_ccs:
+  negative:
+    - opacity in [0, 1, 2], any area
+    - opacity == 3 and A > 20
+  mild_positive: opacity == 3 and 16 < A <= 20
+  severe_positive: opacity == 3 and A <= 16
+  positive_binary: mild_positive or severe_positive
+
+external_optimization:
+  fitting_and_selection_data: development_only
+  external_labels_for_fitting_or_selection: false
+  report: [mse_mm4, rmse_mm2, rmsd_mm2, mae_mm2, signed_bias_mm2, final_ccs_metrics]

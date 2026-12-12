@@ -2,7 +2,18 @@
 
 Research code and release artifacts for capsular contraction syndrome (CCS) image assessment.
 
-## Released model
+## Document v3.0 Full-Pipeline Upgrade (2026-12-12)
+
+Following `configs/ccs_document_v3.yaml` and `ccs_model/ccs_rules_v3.py`, all three stages were upgraded with zero-leakage end-to-end training strictly on development data (external labels were never used for training, calibration, ensembling, or thresholding):
+
+- **NA Quality Gate v2** (`ConvNeXt-Tiny + Swin-V2-T`, Youden's J threshold `0.36` selected on dev val): Internal test (337 images) Balanced Accuracy **87.76%** (AUROC **0.9475**); External (591 images) Accuracy **67.51%**, Balanced Accuracy **73.13%** (+2.11 pp), NA Sensitivity **55.75%** (+9.71 pp), AUPRC **0.9252**.
+- **Four-Class Opacity v2 Clean** (`ConvNeXt-Tiny + Swin-V2-T`, 5-fold CV + 4-view TTA + OOF logit prior adjustment): External (200 gradable images) Accuracy **68.00%** (+6.50 pp), Balanced Accuracy **67.11%** (+4.78 pp), Macro-F1 **66.91%** (+5.51 pp), QWK **0.7579**, Macro ROC-AUC **0.8754** (matching internal holdout **0.8758**).
+- **Opening Area Regression v4** (`DINOv2-ViT-B/14 + ConvNeXt-Tiny + Swin-V2-T`, 5-fold CV + 6-view multi-scale TTA + nested-OOF linear de-shrinking calibration): Internal blind holdout (177 images) MSE **7.1647 mm⁴** / RMSE **2.6767 mm²** / R² **0.8693**; External (200 images, 104 patient groups) MSE **27.2686 mm⁴** (−28.85%, 95% paired CI `[−16.90, −6.22]`), RMSE/RMSD **5.2219 mm²** (−15.65%, 95% CI `[−1.31, −0.62]`), MAE **3.8174 mm²** (−13.83%), R² **0.6283**.
+- **Final CCS (Opacity v2 + Area v4, 200 images)**: CCS-positive Sensitivity **100.00%** (7/7), Specificity **97.93%** (189/193), Accuracy **98.00%**, Balanced Accuracy **98.96%**; 3-class Balanced Accuracy **79.31%** (+3.33 pp). Full 591-image end-to-end accuracy improved to **66.50%** (3-class) / **67.01%** (CCS-positive).
+
+Full internal/external summary tables and aggregate JSON metrics are in `docs/CCS_FULL_PIPELINE_INTERNAL_EXTERNAL_SUMMARY_20261212.md`, `docs/CCS_AREA_OPTIMIZATION_V4_REPORT.md`, and `results/document_v3_v4_20261212/`.
+
+## Released model (Historical v4-external-20261130)
 
 The `v4-external-20261130` release contains two ConvNeXt-Tiny-based checkpoints:
 
